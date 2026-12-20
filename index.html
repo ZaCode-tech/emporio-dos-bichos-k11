@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Empório dos Bichos K11 — Pet shop em Nova Iguaçu/RJ</title>
+<meta name="description" content="Empório dos Bichos K11, pet shop na R. Ver. Hélcio Chambarelli, 313 — Lojas 2 e 3, Nova Iguaçu/RJ. Alimentação de qualidade para amigos de pelos, patas e penas.">
+<link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
+<style>
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:400 800;font-display:swap;src:url('assets/BricolageGrotesque.woff2') format('woff2')}
+@font-face{font-family:'Instrument Sans';font-style:italic;font-weight:400;font-display:swap;src:url('assets/InstrumentSans-italic.woff2') format('woff2')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url('assets/InstrumentSans.woff2') format('woff2')}
+:root{
+  --ink:#15301f; --pine:#1e4630; --pine-2:#2a5c3e;
+  --cream:#faf2e3; --paper:#fff9ee; --sand:#f1e3c8;
+  --terra:#de7434; --terra-2:#c45a1f; --gold:#e9b44c; --sage:#93b48c;
+  --ease:cubic-bezier(.22,1,.36,1); --spring:cubic-bezier(.34,1.4,.4,1);
+  --r-lg:28px; --r-md:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Instrument Sans",system-ui,sans-serif;color:var(--ink);
+  background:var(--cream);overflow-x:clip;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--terra);color:#fff}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+h1,h2,h3,.display{font-family:"Bricolage Grotesque",sans-serif;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--terra-2)}
+.eyebrow.center{text-align:center;text-indent:.22em}
+
+/* ---------- grain + aurora (superfície) ---------- */
+.grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.aurora{position:absolute;inset:-20% -10%;pointer-events:none;filter:blur(70px);opacity:.55;
+  background:
+   radial-gradient(38% 42% at 18% 30%,rgba(233,180,76,.75),transparent 70%),
+   radial-gradient(34% 40% at 82% 22%,rgba(147,180,140,.8),transparent 70%),
+   radial-gradient(42% 46% at 62% 84%,rgba(222,116,52,.55),transparent 70%);
+  animation:auroraDrift 16s ease-in-out infinite alternate}
+@keyframes auroraDrift{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.08)}}
+
+/* ---------- preloader cortina ---------- */
+#preloader{position:fixed;inset:0;z-index:100;background:var(--ink);color:var(--cream);
+  display:grid;place-items:center;transition:transform .8s var(--ease)}
+#preloader.done{transform:translateY(-101%)}
+#preloader .pre-inner{text-align:center;padding:0 20px}
+#preloader .pre-name{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
+  font-size:clamp(1.7rem,6vw,3rem);line-height:1.05}
+#preloader .pre-name em{font-style:normal;color:var(--gold)}
+#preloader .pre-bar{width:min(260px,60vw);height:3px;margin:22px auto 0;background:rgba(250,242,227,.22);border-radius:99px;overflow:hidden}
+#preloader .pre-bar i{display:block;height:100%;width:0;background:var(--terra);border-radius:99px;transition:width .5s var(--ease)}
+
+/* ---------- nav pílula glass ---------- */
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;
+  width:min(1180px,100% - 24px);display:flex;align-items:center;gap:18px;
+  padding:10px 12px 10px 22px;border-radius:99px;
+  background:rgba(255,249,238,.72);backdrop-filter:blur(16px) saturate(1.4);
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);
+  border:1px solid rgba(21,48,31,.1);box-shadow:0 12px 34px rgba(21,48,31,.14)}
+nav .brand{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.02rem;white-space:nowrap}
+nav .brand em{font-style:normal;color:var(--terra-2)}
+nav .links{display:flex;gap:4px;margin-left:auto}
+nav .links a{padding:8px 13px;border-radius:99px;font-size:.92rem;font-weight:500;transition:background .25s}
+nav .links a:hover{background:rgba(30,70,48,.09)}
+.btn{white-space:nowrap;position:relative;display:inline-flex;align-items:center;gap:9px;overflow:hidden;
+  padding:13px 24px;border-radius:99px;font-weight:600;font-size:.98rem;cursor:pointer;
+  border:1px solid transparent;transition:transform .25s var(--spring),background .25s,color .25s;will-change:transform}
+.btn:active{transform:scale(.97)}
+.btn-solid{background:var(--terra);color:#fff;box-shadow:0 10px 24px rgba(222,116,52,.4)}
+.btn-solid:hover{background:var(--terra-2)}
+.btn-ghost{background:rgba(255,249,238,.14);color:#fff;border-color:rgba(255,255,255,.55);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn-ghost:hover{background:rgba(255,249,238,.3)}
+.btn .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);
+  transform:translate(-50%,-50%) scale(0);pointer-events:none;animation:rip .65s var(--ease) forwards}
+@keyframes rip{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+nav .btn{padding:10px 20px;font-size:.92rem}
+@media(max-width:820px){nav .links{display:none}nav{padding-left:16px;gap:10px}nav .brand{font-size:.92rem}nav .btn{margin-left:auto;padding:9px 15px;font-size:.86rem}}
+
+/* ---------- hero arrastável ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;
+  overflow:clip;background:var(--ink);color:#fff}
+.hero-stage{position:absolute;inset:0;overflow:clip;cursor:grab;touch-action:pan-y}
+.hero-stage:active{cursor:grabbing}
+.hero-track{display:flex;height:100%;will-change:transform}
+.slide{position:relative;flex:0 0 100%;height:100%;overflow:clip}
+.slide img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.slide::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(21,48,31,.34) 0%,transparent 34%,transparent 46%,rgba(21,48,31,.82) 100%)}
+#heroCanvas{position:absolute;inset:0;z-index:3;pointer-events:none}
+.hero-copy{position:relative;z-index:4;width:min(1240px,100% - 40px);margin-inline:auto;
+  padding:120px 0 34px;pointer-events:none}
+.hero-copy .eyebrow{color:var(--gold)}
+.hero h1{font-size:clamp(2.9rem,9.5vw,7.2rem);font-weight:800;margin:10px 0 14px;max-width:11ch}
+.hero h1 .line{display:block;overflow:clip}
+.hero h1 .line>span{display:inline-block;transform:translateY(110%);transition:transform .9s var(--ease)}
+body.ready .hero h1 .line>span{transform:none}
+.hero h1 .accent{color:var(--gold)}
+.hero-sub{max-width:52ch;font-size:clamp(1rem,2vw,1.16rem);color:rgba(255,255,255,.92)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;pointer-events:auto}
+.hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:30px;pointer-events:auto}
+.rating{display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border-radius:99px;
+  background:rgba(255,249,238,.16);border:1px solid rgba(255,255,255,.35);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:.9rem;font-weight:500}
+.rating b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.05rem;color:var(--gold)}
+.hero-dots{display:flex;gap:8px;margin-left:auto}
+.hero-dots button{width:34px;height:5px;border:0;border-radius:99px;cursor:pointer;padding:0;
+  background:rgba(255,255,255,.35);transition:background .3s,transform .3s}
+.hero-dots button.on{background:var(--gold);transform:scaleY(1.5)}
+.hero-caption{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+@media(max-width:640px){.hero-copy{padding-top:104px}.hero h1{font-size:clamp(2.6rem,13vw,3.4rem)}
+  .hero-dots{margin-left:0}.hero-meta{gap:10px}}
+
+/* ---------- marquee ---------- */
+.marquee-wrap{overflow:clip;padding:16px 0;margin:-32px 0 -16px;position:relative;z-index:5}
+.marquee{overflow:clip;background:var(--terra);color:#fff;padding:14px 0;transform:rotate(-1.1deg) scale(1.02);
+  margin:0;position:relative;box-shadow:0 14px 30px rgba(196,90,31,.3)}
+.marquee-track{display:flex;width:max-content;animation:marq 26s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
+  font-size:1.25rem;letter-spacing:.06em;padding-right:.9em;white-space:nowrap}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- seções / reveal ---------- */
+section{position:relative;padding:clamp(72px,11vw,132px) 0;overflow:clip}
+.sec-head{max-width:720px;margin-bottom:clamp(34px,5vw,56px)}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head h2{font-size:clamp(2.1rem,5.4vw,3.6rem);font-weight:800;margin:12px 0 14px}
+.sec-head p{font-size:1.06rem;color:rgba(21,48,31,.78)}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
+
+/* capítulo sticky + scrub */
+.chapter{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:start}
+.chapter-media{position:sticky;top:104px;border-radius:var(--r-lg);overflow:clip;
+  box-shadow:0 30px 60px rgba(21,48,31,.24);aspect-ratio:4/5}
+.chapter-media img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.chapter-media figcaption{position:absolute;left:16px;bottom:16px;padding:9px 16px;border-radius:99px;
+  background:rgba(21,48,31,.55);color:#fff;font-size:.86rem;font-weight:500;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.3)}
+.scrub-text{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;
+  font-size:clamp(1.5rem,3.2vw,2.2rem);line-height:1.32;margin:18px 0 26px}
+.scrub-text .w{opacity:.16;transition:opacity .35s}
+.scrub-text .w.lit{opacity:1}
+.chapter p.body{color:rgba(21,48,31,.8);font-size:1.05rem;max-width:52ch}
+.chip-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{padding:9px 17px;border-radius:99px;background:var(--paper);border:1px solid rgba(21,48,31,.14);
+  font-weight:500;font-size:.93rem;box-shadow:0 4px 14px rgba(21,48,31,.07)}
+@media(max-width:860px){.chapter{grid-template-columns:1fr}.chapter-media{position:relative;top:0;aspect-ratio:4/3.4}}
+
+/* ---------- horizontal + flip cards ---------- */
+.hsec{background:var(--ink);color:var(--cream);overflow:clip}
+.hsec .aurora{opacity:.3}
+.hsec .sec-head{margin-bottom:clamp(24px,3.5vw,38px);max-width:900px}
+.hsec .sec-head h2{font-size:clamp(2rem,4.2vw,3.1rem)}
+.hpin{position:relative}
+.htrack{display:flex;gap:26px;width:max-content;padding:6px max(20px,calc((100vw - 1240px)/2)) 14px;will-change:transform}
+.flip{flex:0 0 min(400px,84vw);aspect-ratio:3/4.1;perspective:1400px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;
+  transition:transform .85s var(--spring)}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:var(--r-lg);overflow:clip;backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;border:1px solid rgba(250,242,227,.18)}
+.face.front img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.flip:hover .face.front img{transform:scale(1.07)}
+.face.front::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 42%,rgba(21,48,31,.88) 100%)}
+.face .tag{position:absolute;top:16px;left:16px;z-index:2;padding:7px 14px;border-radius:99px;
+  background:rgba(255,249,238,.18);border:1px solid rgba(255,255,255,.4);color:#fff;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.face .front-copy{position:absolute;left:22px;right:22px;bottom:20px;z-index:2;color:#fff}
+.face .front-copy h3{font-size:1.9rem;font-weight:800}
+.face .front-copy p{font-size:.95rem;color:rgba(255,255,255,.85);margin-top:5px}
+.face.back{transform:rotateY(180deg);background:linear-gradient(160deg,var(--pine-2),var(--pine) 60%,#173a26);
+  display:flex;flex-direction:column;justify-content:center;padding:34px 30px;gap:16px}
+.face.back h3{font-size:1.7rem;font-weight:800;color:var(--gold)}
+.face.back p{color:rgba(250,242,227,.92);font-size:1.02rem}
+.face.back .btn{align-self:flex-start;margin-top:6px}
+.hprogress{width:min(1240px,100% - 40px);margin:26px auto 0;height:4px;border-radius:99px;
+  background:rgba(250,242,227,.18);overflow:clip}
+.hprogress i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px}
+@media(max-width:860px){
+  .htrack{overflow-x:auto;scroll-snap-type:x mandatory;width:auto;padding-bottom:18px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .htrack::-webkit-scrollbar{display:none}
+  .flip{scroll-snap-align:center}
+}
+
+/* ---------- masking + typewriter ---------- */
+.mask-sec{text-align:center;overflow:clip}
+.mask-word{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
+  font-size:clamp(3rem,12.5vw,10.5rem);line-height:.98;letter-spacing:-.015em;
+  background-image:url("assets/hero.webp");background-size:cover;background-position:center 62%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  transition:background-position .2s linear}
+.type-line{margin-top:26px;font-size:clamp(1.05rem,2.4vw,1.35rem);font-weight:500;min-height:1.6em}
+.type-line .caret{display:inline-block;width:2px;height:1.05em;background:var(--terra);
+  vertical-align:-.16em;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:clamp(40px,6vw,64px);text-align:left}
+.trio .card{border-radius:var(--r-lg);overflow:clip;background:var(--paper);
+  border:1px solid rgba(21,48,31,.1);box-shadow:0 18px 40px rgba(21,48,31,.12);
+  transform-style:preserve-3d;will-change:transform}
+.trio .card .ph{aspect-ratio:4/3;overflow:clip}
+.trio .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.trio .card:hover .ph img{transform:scale(1.08)}
+.trio .card .tx{padding:22px 24px 26px}
+.trio .card h3{font-size:1.45rem;font-weight:800;margin-bottom:7px}
+.trio .card p{color:rgba(21,48,31,.78);font-size:.98rem}
+@media(max-width:860px){.trio{grid-template-columns:1fr}.trio .card .ph{aspect-ratio:16/10}}
+
+/* ---------- visite / glass + neumorphism pontual ---------- */
+.visit-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(28px,5vw,64px);align-items:center}
+.visit-media{position:relative;border-radius:var(--r-lg);overflow:clip;aspect-ratio:4/4.3;
+  box-shadow:0 30px 60px rgba(21,48,31,.24)}
+.visit-media img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.glass-card{border-radius:var(--r-lg);padding:clamp(26px,4vw,42px);
+  background:rgba(255,249,238,.66);backdrop-filter:blur(18px) saturate(1.35);
+  -webkit-backdrop-filter:blur(18px) saturate(1.35);
+  border:1px solid rgba(255,255,255,.75);box-shadow:0 24px 54px rgba(21,48,31,.16)}
+.hours{margin:22px 0;border-radius:var(--r-md);padding:8px 20px;background:var(--cream);
+  box-shadow:inset 5px 5px 12px rgba(21,48,31,.1),inset -5px -5px 12px rgba(255,255,255,.9)}
+.hours .row{display:flex;justify-content:space-between;gap:16px;padding:13px 0;
+  border-bottom:1px dashed rgba(21,48,31,.16);font-size:1rem}
+.hours .row:last-child{border-bottom:0}
+.hours .row b{font-family:"Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.addr{font-size:1.05rem;color:rgba(21,48,31,.85)}
+.addr b{color:var(--ink)}
+.visit-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.visit-ctas .btn{white-space:normal;text-align:center;justify-content:center}
+.btn-pine{background:var(--pine);color:#fff;box-shadow:0 10px 24px rgba(30,70,48,.35)}
+.btn-pine:hover{background:var(--pine-2)}
+.btn-line{background:transparent;color:var(--ink);border-color:rgba(21,48,31,.35)}
+.btn-line:hover{background:rgba(21,48,31,.06)}
+@media(max-width:860px){.visit-grid{grid-template-columns:1fr}.visit-media{aspect-ratio:4/3.2}}
+
+/* ---------- footer assinatura ---------- */
+footer{background:var(--ink);color:var(--cream);overflow:clip;position:relative;
+  padding:clamp(64px,9vw,104px) 0 38px}
+footer .aurora{opacity:.26}
+.foot-word{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;text-align:center;
+  font-size:clamp(2.6rem,10.5vw,9rem);line-height:.98;letter-spacing:-.015em;position:relative}
+.foot-word em{font-style:normal;color:var(--gold)}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:38px auto 0;position:relative}
+.foot-links a{padding:11px 22px;border-radius:99px;border:1px solid rgba(250,242,227,.35);
+  font-weight:500;transition:background .25s,border-color .25s}
+.foot-links a:hover{background:rgba(250,242,227,.12);border-color:rgba(250,242,227,.6)}
+.foot-small{text-align:center;margin-top:44px;font-size:.88rem;color:rgba(250,242,227,.62);position:relative}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+  .hero h1 .line>span{transform:none}
+  .scrub-text .w{opacity:1}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<div id="preloader" aria-hidden="true">
+  <div class="pre-inner">
+    <div class="pre-name">Empório dos <em>Bichos</em> K11</div>
+    <div class="pre-bar"><i id="preBar"></i></div>
+  </div>
+</div>
+
+<nav aria-label="Navegação principal">
+  <a class="brand" href="#inicio">Empório dos <em>Bichos</em> K11</a>
+  <div class="links">
+    <a href="#alimentacao">Alimentação</a>
+    <a href="#capitulos">Acessórios</a>
+    <a href="#amigos">Amigos</a>
+    <a href="#visite">Visite</a>
+  </div>
+  <a class="btn btn-solid magnetic" href="tel:+5521972609360">Ligar para a loja</a>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="hero-stage" id="heroStage" role="region" aria-label="Destaques da loja — arraste para trocar">
+    <div class="hero-track" id="heroTrack">
+      <div class="slide"><img src="assets/hero.webp" alt="Cão dourado e gato laranja sentados lado a lado dentro do pet shop, com prateleiras de rações e acessórios ao fundo" fetchpriority="high" draggable="false"></div>
+      <div class="slide"><img src="assets/alimentacao.webp" alt="Cão farejando uma tigela cheia de ração de qualidade sobre o balcão de madeira da loja" draggable="false"></div>
+      <div class="slide"><img src="assets/ave.webp" alt="Calopsita amarela e cinza pousada em um galho, olhando para a câmera dentro da loja" draggable="false"></div>
+    </div>
+    <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  </div>
+  <div class="hero-copy">
+    <p class="eyebrow">Pet shop · Nova Iguaçu/RJ</p>
+    <h1>
+      <span class="line"><span>Pelos, patas</span></span>
+      <span class="line"><span>e <span class="accent">penas</span>.</span></span>
+    </h1>
+    <p class="hero-sub">O Empório dos Bichos K11 é de quem ama os amigos de pelos, patas e penas — e quer garantir alimentação de qualidade para os bichinhos.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-solid magnetic" href="tel:+5521972609360">Ligar para a loja</a>
+      <a class="btn btn-ghost magnetic" href="https://www.instagram.com/emporiodosbichosk11" target="_blank" rel="noopener">@emporiodosbichosk11</a>
+    </div>
+    <div class="hero-meta">
+      <span class="rating"><b>5,0</b> avaliação pública · 4 avaliações</span>
+      <span class="hero-caption" id="heroCaption">Arraste para ver mais</span>
+      <div class="hero-dots" id="heroDots" role="tablist" aria-label="Trocar destaque"></div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee-wrap"><div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div></div>
+
+<section id="alimentacao">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="wrap chapter">
+    <figure class="chapter-media reveal">
+      <img id="alimImg" src="assets/alimentacao.webp" alt="Tigela de cerâmica cheia de ração, com o focinho e a pata do cão ao lado, no balcão da loja" loading="lazy">
+      <figcaption>Alimentação de qualidade, todos os dias</figcaption>
+    </figure>
+    <div>
+      <p class="eyebrow reveal">Alimentação</p>
+      <h2 class="display reveal d1" style="font-size:clamp(2.1rem,5vw,3.4rem);font-weight:800;margin-top:12px">Comida boa,<br>bicho feliz.</h2>
+      <p class="scrub-text" id="scrubText">Uma iniciativa de quem ama os amigos de pelos, patas e penas — para quem quer garantir alimentação de qualidade para os bichinhos.</p>
+      <p class="body reveal">É assim que a própria loja se descreve, e é o coração do Empório: rações e alimentação pensadas para o dia a dia de cães, gatos e aves, com atendimento de quem também ama bicho.</p>
+      <div class="chip-row reveal d1">
+        <span class="chip">Rações para cães</span>
+        <span class="chip">Rações para gatos</span>
+        <span class="chip">Alimentação para aves</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hsec" id="capitulos">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="hpin" id="hpin">
+  <div class="wrap sec-head reveal">
+    <p class="eyebrow" style="color:var(--gold)">Dentro do Empório</p>
+    <h2>Capítulo por capítulo, um só carinho.</h2>
+    <p style="color:rgba(250,242,227,.78)">Role para atravessar a loja — e toque em um capítulo para virar o card.</p>
+  </div>
+    <div class="htrack" id="htrack">
+      <article class="flip" tabindex="0" role="button" aria-label="Capítulo alimentação — toque para virar">
+        <div class="flip-inner">
+          <div class="face front">
+            <img src="assets/alimentacao.webp" alt="Cão diante da tigela de ração no balcão da loja" loading="lazy">
+            <span class="tag">Capítulo 01</span>
+            <div class="front-copy"><h3>Alimentação</h3><p>Rações e comida de qualidade para o dia a dia.</p></div>
+          </div>
+          <div class="face back">
+            <h3>Alimentação</h3>
+            <p>Garantir alimentação de qualidade para os bichinhos é a razão de existir do Empório dos Bichos — para cães, gatos e aves.</p>
+            <a class="btn btn-solid" href="tel:+5521972609360">Ligar para a loja</a>
+          </div>
+        </div>
+      </article>
+      <article class="flip" tabindex="0" role="button" aria-label="Capítulo acessórios e cuidados — toque para virar">
+        <div class="flip-inner">
+          <div class="face front">
+            <img src="assets/acessorios.webp" alt="Prateleiras de madeira com coleiras coloridas, guias, brinquedos, caminha e itens de cuidado" loading="lazy">
+            <span class="tag">Capítulo 02</span>
+            <div class="front-copy"><h3>Acessórios e cuidados</h3><p>Coleiras, brinquedos, caminhas e o essencial do cuidado.</p></div>
+          </div>
+          <div class="face back">
+            <h3>Acessórios e cuidados</h3>
+            <p>Do passeio ao descanso: acessórios e itens de cuidado para acompanhar a rotina do seu amigo com conforto.</p>
+            <a class="btn btn-solid" href="tel:+5521972609360">Ligar para a loja</a>
+          </div>
+        </div>
+      </article>
+      <article class="flip" tabindex="0" role="button" aria-label="Capítulo amigos de penas — toque para virar">
+        <div class="flip-inner">
+          <div class="face front">
+            <img src="assets/ave.webp" alt="Calopsita pousada em galho dentro da loja, entre plantas e prateleiras" loading="lazy">
+            <span class="tag">Capítulo 03</span>
+            <div class="front-copy"><h3>Amigos de penas</h3><p>Aves também têm vez — e cuidado — por aqui.</p></div>
+          </div>
+          <div class="face back">
+            <h3>Amigos de penas</h3>
+            <p>Pelos, patas e penas: a loja nasceu para todos eles. Passe para conhecer o que há para a sua ave.</p>
+            <a class="btn btn-solid" href="tel:+5521972609360">Ligar para a loja</a>
+          </div>
+        </div>
+      </article>
+      <article class="flip" tabindex="0" role="button" aria-label="Capítulo a loja — toque para virar">
+        <div class="flip-inner">
+          <div class="face front">
+            <img src="assets/interior.webp" alt="Interior da loja com prateleiras de madeira, plantas e a luz da vitrine" loading="lazy">
+            <span class="tag">Capítulo 04</span>
+            <div class="front-copy"><h3>A loja</h3><p>Lojas 2 e 3, no coração de Nova Iguaçu.</p></div>
+          </div>
+          <div class="face back">
+            <h3>A loja</h3>
+            <p>R. Ver. Hélcio Chambarelli, 313 — Lojas 2 e 3, Nova Iguaçu/RJ. Aberta todos os dias da semana, inclusive domingo de manhã.</p>
+            <a class="btn btn-solid" href="#visite">Ver horários</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="hprogress" aria-hidden="true"><i id="hBar"></i></div>
+  </div>
+</section>
+
+<section class="mask-sec" id="amigos">
+  <div class="wrap">
+    <p class="eyebrow center reveal">Para quem a loja existe</p>
+    <div class="mask-word reveal d1" id="maskWord" aria-label="Bichos">BICHOS</div>
+    <p class="type-line"><span id="typeText"></span><span class="caret" aria-hidden="true"></span></p>
+    <div class="trio">
+      <article class="card tilt reveal">
+        <div class="ph"><img src="assets/hero.webp" alt="Cão dourado sorrindo ao lado do gato laranja dentro da loja" loading="lazy"></div>
+        <div class="tx"><h3>Cães</h3><p>Alimentação de qualidade e acessórios para o companheiro de todos os dias.</p></div>
+      </article>
+      <article class="card tilt reveal d1">
+        <div class="ph"><img src="assets/detalhe.webp" alt="Fileira de coleiras e guias coloridas penduradas na prateleira da loja" loading="lazy"></div>
+        <div class="tx"><h3>Gatos</h3><p>Ração, cuidado e os detalhes que fazem a casa ser deles também.</p></div>
+      </article>
+      <article class="card tilt reveal d2">
+        <div class="ph"><img src="assets/ave.webp" alt="Calopsita amarela e cinza pousada em galho, olhando para a câmera" loading="lazy"></div>
+        <div class="tx"><h3>Aves</h3><p>Amigos de penas com alimentação e atenção do tamanho que merecem.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="visite" style="padding-top:0">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="wrap visit-grid">
+    <figure class="visit-media reveal">
+      <img id="visitImg" src="assets/interior.webp" alt="Prateleiras e plantas do interior do Empório dos Bichos K11, com luz natural da vitrine" loading="lazy">
+    </figure>
+    <div class="glass-card reveal d1">
+      <p class="eyebrow">Visite a loja</p>
+      <h2 class="display" style="font-size:clamp(2rem,4.6vw,3.1rem);font-weight:800;margin:12px 0 14px">Passa aqui<br>com seu bicho.</h2>
+      <p class="addr"><b>R. Ver. Hélcio Chambarelli, 313 — Lojas 2 e 3</b><br>Nova Iguaçu/RJ</p>
+      <div class="hours" aria-label="Horários de funcionamento">
+        <div class="row"><span>Segunda a sexta</span><b class="scramble" data-text="9h – 19h">9h – 19h</b></div>
+        <div class="row"><span>Sábado</span><b class="scramble" data-text="9h – 14h">9h – 14h</b></div>
+        <div class="row"><span>Domingo</span><b class="scramble" data-text="9h – 12h">9h – 12h</b></div>
+      </div>
+      <div class="visit-ctas">
+        <a class="btn btn-solid magnetic" href="tel:+5521972609360">Ligar para a loja · (21) 97260-9360</a>
+        <a class="btn btn-line magnetic" href="https://www.instagram.com/emporiodosbichosk11" target="_blank" rel="noopener">Instagram da loja</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="foot-word reveal">Empório dos<br><em>Bichos</em> K11</div>
+    <div class="foot-links reveal d1">
+      <a href="tel:+5521972609360">Ligar para a loja</a>
+      <a href="https://www.instagram.com/emporiodosbichosk11" target="_blank" rel="noopener">@emporiodosbichosk11</a>
+      <a href="#inicio">Voltar ao topo</a>
+    </div>
+    <p class="foot-small">R. Ver. Hélcio Chambarelli, 313 — Lojas 2 e 3 · Nova Iguaçu/RJ · Seg–sex 9h–19h · Sáb 9h–14h · Dom 9h–12h</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+var finePointer = matchMedia("(pointer: fine)").matches;
+
+/* ---------- preloader cortina ---------- */
+var pre = document.getElementById("preloader"), preBar = document.getElementById("preBar");
+requestAnimationFrame(function(){ preBar.style.width = "72%"; });
+function finishPre(){
+  preBar.style.width = "100%";
+  setTimeout(function(){
+    pre.classList.add("done");
+    document.body.classList.add("ready");
+    setTimeout(function(){ pre.remove(); }, 900);
+  }, reduced ? 0 : 260);
+}
+if (document.readyState === "complete") finishPre();
+else { addEventListener("load", finishPre); setTimeout(finishPre, 2400); }
+
+/* ---------- marquee ---------- */
+var words = ["PELOS","PATAS","PENAS","ALIMENTAÇÃO DE QUALIDADE","NOVA IGUAÇU/RJ","EMPÓRIO DOS BICHOS K11"];
+var seq = words.map(function(w){ return "<span>" + w + " &middot;</span>"; }).join("");
+document.getElementById("marqueeTrack").innerHTML = seq + seq + seq + seq;
+
+/* ---------- hero: arrastar/tocar troca o destaque ---------- */
+var stage = document.getElementById("heroStage"), track = document.getElementById("heroTrack");
+var slides = track.children.length, idx = 0;
+var captions = ["Arraste para ver mais","Alimentação de qualidade","Amigos de penas também"];
+var caption = document.getElementById("heroCaption");
+var dotsWrap = document.getElementById("heroDots"), dots = [];
+for (var i = 0; i < slides; i++){
+  var b = document.createElement("button");
+  b.type = "button"; b.setAttribute("aria-label", "Destaque " + (i + 1));
+  (function(n){ b.addEventListener("click", function(){ go(n); restartAuto(); }); })(i);
+  dotsWrap.appendChild(b); dots.push(b);
+}
+var dragX = null, baseX = 0, moved = false;
+function render(animate){
+  track.style.transition = animate && !reduced ? "transform .75s cubic-bezier(.22,1,.36,1)" : "none";
+  track.style.transform = "translateX(" + (-idx * stage.clientWidth + (dragX || 0)) + "px)";
+  dots.forEach(function(d, n){ d.classList.toggle("on", n === idx); });
+  caption.textContent = captions[idx];
+}
+function go(n){ idx = (n + slides) % slides; dragX = null; render(true); }
+stage.addEventListener("pointerdown", function(e){
+  dragX = 0; baseX = e.clientX; moved = false;
+  stage.setPointerCapture(e.pointerId);
+});
+stage.addEventListener("pointermove", function(e){
+  if (dragX === null) return;
+  var dx = e.clientX - baseX;
+  if (Math.abs(dx) > 6) moved = true;
+  var edge = (idx === 0 && dx > 0) || (idx === slides - 1 && dx < 0);
+  dragX = edge ? dx * .32 : dx;
+  render(false);
+});
+function endDrag(e){
+  if (dragX === null) return;
+  var dx = e.clientX - baseX, threshold = Math.min(90, stage.clientWidth * .14);
+  if (dx < -threshold) go(idx + 1);
+  else if (dx > threshold) go(idx - 1);
+  else { dragX = null; render(true); }
+  dragX = null; restartAuto();
+}
+stage.addEventListener("pointerup", endDrag);
+stage.addEventListener("pointercancel", function(){ dragX = null; render(true); });
+addEventListener("keydown", function(e){
+  if (e.key === "ArrowRight") go(idx + 1);
+  if (e.key === "ArrowLeft") go(idx - 1);
+});
+addEventListener("resize", function(){ render(false); });
+var auto = null;
+function restartAuto(){
+  clearInterval(auto);
+  if (reduced) return;
+  auto = setInterval(function(){
+    if (document.visibilityState === "visible" && scrollY < innerHeight * .6) go(idx + 1);
+  }, 6000);
+}
+render(false); restartAuto();
+
+/* ---------- canvas: poeira dourada no hero ---------- */
+var canvas = document.getElementById("heroCanvas"), ctx = canvas.getContext("2d");
+var motes = [], heroVisible = true;
+function sizeCanvas(){
+  canvas.width = stage.clientWidth; canvas.height = stage.clientHeight;
+  var n = Math.min(70, Math.floor(canvas.width / 18));
+  motes = [];
+  for (var i = 0; i < n; i++) motes.push({
+    x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+    r: .8 + Math.random() * 2.1, s: .12 + Math.random() * .35,
+    ph: Math.random() * Math.PI * 2
+  });
+}
+sizeCanvas(); addEventListener("resize", sizeCanvas);
+new IntersectionObserver(function(en){ heroVisible = en[0].isIntersecting; }).observe(stage);
+(function tick(t){
+  requestAnimationFrame(tick);
+  if (!heroVisible || reduced) return;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  motes.forEach(function(m){
+    m.y -= m.s; m.x += Math.sin(t / 1600 + m.ph) * .25;
+    if (m.y < -6){ m.y = canvas.height + 6; m.x = Math.random() * canvas.width; }
+    var a = .25 + .45 * (0.5 + 0.5 * Math.sin(t / 900 + m.ph));
+    ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(233,180,76," + a.toFixed(3) + ")"; ctx.fill();
+  });
+})(0);
+
+/* ---------- reveal ---------- */
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+  });
+}, { threshold: .16 });
+document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+
+/* ---------- scrub: descrição acende palavra a palavra ---------- */
+var scrub = document.getElementById("scrubText");
+scrub.innerHTML = scrub.textContent.trim().split(/\s+/)
+  .map(function(w){ return '<span class="w">' + w + "</span>"; }).join(" ");
+var scrubWords = scrub.querySelectorAll(".w");
+
+/* ---------- parallax + horizontal scrub + masking (um rAF) ---------- */
+var alimImg = document.getElementById("alimImg"), visitImg = document.getElementById("visitImg");
+var hsec = document.getElementById("capitulos"), htrack = document.getElementById("htrack");
+var hBar = document.getElementById("hBar"), mask = document.getElementById("maskWord");
+var desktopH = matchMedia("(min-width: 861px)");
+function clamp01(v){ return Math.max(0, Math.min(1, v)); }
+function progressOf(el){
+  var r = el.getBoundingClientRect();
+  return clamp01((innerHeight - r.top) / (innerHeight + r.height));
+}
+function onScroll(){
+  if (!reduced){
+    [alimImg, visitImg].forEach(function(img){
+      var p = progressOf(img.parentElement);
+      img.style.transform = "translateY(" + ((p - .5) * -9).toFixed(2) + "%)";
+    });
+    var sp = progressOf(scrub), lit = Math.floor(sp * scrubWords.length * 1.15);
+    scrubWords.forEach(function(w, n){ w.classList.toggle("lit", n < lit); });
+    mask.style.backgroundPosition = "center " + (38 + progressOf(mask) * 44).toFixed(1) + "%";
+  }
+  if (desktopH.matches){
+    var r = hsec.getBoundingClientRect();
+    var total = hsec.offsetHeight - innerHeight;
+    var p2 = total > 0 ? clamp01(-r.top / total) : 0;
+    var maxX = Math.max(0, htrack.scrollWidth - innerWidth);
+    htrack.style.transform = "translateX(" + (-p2 * maxX).toFixed(1) + "px)";
+    hBar.style.width = (p2 * 100).toFixed(1) + "%";
+  } else {
+    htrack.style.transform = "";
+    var maxS = htrack.scrollWidth - htrack.clientWidth;
+    hBar.style.width = (maxS > 0 ? (htrack.scrollLeft / maxS) * 100 : 0).toFixed(1) + "%";
+  }
+}
+function layoutH(){
+  if (desktopH.matches && !reduced){
+    var maxX = Math.max(0, htrack.scrollWidth - innerWidth);
+    hsec.style.height = (innerHeight + maxX) + "px";
+    hsec.style.position = "relative";
+    hsec.querySelector(".hpin").style.cssText =
+      "position:sticky;top:0;padding-top:clamp(92px,10vw,118px);padding-bottom:44px";
+    hsec.style.padding = "0";
+  } else {
+    hsec.style.height = ""; hsec.style.padding = "";
+    hsec.querySelector(".hpin").style.cssText = "";
+  }
+  onScroll();
+}
+layoutH();
+addEventListener("resize", layoutH);
+addEventListener("scroll", function(){ requestAnimationFrame(onScroll); }, { passive: true });
+htrack.addEventListener("scroll", function(){ requestAnimationFrame(onScroll); }, { passive: true });
+
+/* ---------- flip cards (toque/clique/teclado; link dentro não vira) ---------- */
+document.querySelectorAll(".flip").forEach(function(card){
+  card.addEventListener("click", function(e){
+    if (e.target.closest("a")) return;
+    card.classList.toggle("flipped");
+  });
+  card.addEventListener("keydown", function(e){
+    if (e.key === "Enter" || e.key === " "){ e.preventDefault(); card.classList.toggle("flipped"); }
+  });
+});
+
+/* ---------- tilt 3D nos cards (só ponteiro fino) ---------- */
+if (finePointer && !reduced){
+  document.querySelectorAll(".tilt").forEach(function(card){
+    card.addEventListener("pointermove", function(e){
+      var r = card.getBoundingClientRect();
+      var rx = ((e.clientY - r.top) / r.height - .5) * -7;
+      var ry = ((e.clientX - r.left) / r.width - .5) * 9;
+      card.style.transform = "perspective(900px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg) translateY(-4px)";
+    });
+    card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
+  });
+}
+
+/* ---------- botões magnéticos + ripple ---------- */
+document.querySelectorAll(".btn").forEach(function(btn){
+  if (finePointer && !reduced && btn.classList.contains("magnetic")){
+    btn.addEventListener("pointermove", function(e){
+      var r = btn.getBoundingClientRect();
+      var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      btn.style.transform = "translate(" + (dx * .22).toFixed(1) + "px," + (dy * .3).toFixed(1) + "px)";
+    });
+    btn.addEventListener("pointerleave", function(){ btn.style.transform = ""; });
+  }
+  btn.addEventListener("pointerdown", function(e){
+    if (reduced) return;
+    var r = btn.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.1;
+    var s = document.createElement("span");
+    s.className = "ripple";
+    s.style.cssText = "width:" + d + "px;height:" + d + "px;left:" + (e.clientX - r.left) + "px;top:" + (e.clientY - r.top) + "px";
+    btn.appendChild(s);
+    setTimeout(function(){ s.remove(); }, 700);
+  });
+});
+
+/* ---------- typewriter ---------- */
+var phrases = [
+  "Cães, gatos e aves — todos bem-vindos.",
+  "Alimentação de qualidade para os bichinhos.",
+  "Aberta todos os dias, inclusive domingo."
+];
+var typeEl = document.getElementById("typeText"), pi = 0, ci = 0, deleting = false, typeStarted = false;
+function typeTick(){
+  var full = phrases[pi];
+  ci += deleting ? -1 : 1;
+  typeEl.textContent = full.slice(0, ci);
+  var wait = deleting ? 26 : 52;
+  if (!deleting && ci === full.length){ wait = 2100; deleting = true; }
+  else if (deleting && ci === 0){ deleting = false; pi = (pi + 1) % phrases.length; wait = 420; }
+  setTimeout(typeTick, wait);
+}
+new IntersectionObserver(function(en, obs){
+  if (en[0].isIntersecting && !typeStarted){
+    typeStarted = true; obs.disconnect();
+    if (reduced) typeEl.textContent = phrases[0]; else typeTick();
+  }
+}, { threshold: .4 }).observe(typeEl);
+
+/* ---------- scramble nos horários ---------- */
+var glyphs = "0123456789h– ";
+document.querySelectorAll(".scramble").forEach(function(el){
+  new IntersectionObserver(function(en, obs){
+    if (!en[0].isIntersecting) return;
+    obs.disconnect();
+    if (reduced) return;
+    var target = el.dataset.text, frame = 0;
+    (function step(){
+      frame++;
+      el.textContent = target.split("").map(function(ch, n){
+        return n < frame / 2.2 ? ch : glyphs[Math.floor(Math.random() * glyphs.length)];
+      }).join("");
+      if (frame / 2.2 < target.length) setTimeout(step, 34);
+      else el.textContent = target;
+    })();
+  }, { threshold: .6 }).observe(el);
+});
+})();
+</script>
+</body>
+</html>
